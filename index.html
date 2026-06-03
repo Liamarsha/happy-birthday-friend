@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Happy Birthday!!</title>
+	<style>
+	    @font-face {
+		    font-family: "Bad Grunge";
+			src: url('BAD%20GRUNGE.ttf') format('truetype');
+			font-weight: normal;
+			font-style: normal;
+		}
+		
+		body {
+		    margin: 0;
+			padding: 10px;
+			background-image: url('https://liamarsha.neocities.org/images/blue%20background.jpeg');
+			background-size: cover;
+			background-position: center;
+			background-repeat: no-repeat;
+			background-attachment: fixed;
+			font-family: "Bad Grunge";
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			min-height: 100vh;
+			box-sizing: border-box;
+			overflow-x: hidden;
+		}
+		h1 {
+		    font-family: "Bad Grunge";
+			font-weight: normal;
+			color: #022f56;
+			font-size: clamp(3rem, 10vw, 4.5rem);
+			text-align: center;
+			margin: 0 0 5px 0;
+			text-shadow: 3px 3px #ffffff;
+			letter-spacing: 2px;
+			width: 100%;
+		}
+		.subtitle {
+		    color: #488db4;
+			font-size: clamp(1rem, 4vw, 1.2rem);
+			text-align: center;
+			margin-bottom: 30px;
+			font-weight: 500;
+			transition: opacity 0.3s;
+			text-shadow: 1px 1px #ffffff;
+		}
+		
+		.card-container {
+		    position: relative;
+			width: 100%;
+			max-width: 320px;
+			height: 220px;
+			perspective: 1000px;
+			margin: 0 auto;
+		}
+		.envelope {
+		    width: 100%;
+			height: 100%;
+			background-color: #1a2f4c;
+			background-image:
+			    linear-gradient(90deg, rgba(255,255,255,.15) 50%, transparent 50%),
+				linear-gradient(rgba(255,255,255,.15) 50%, transparent 50%);
+			background-size: 14px 14px;
+			border: 6px solid #cbb294;
+			border-radius: 12px;
+			position: absolute;
+			bottom: 0;
+			box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+			transition: transform 0.4s, opacity 0.3s;
+			overflow: hidden;
+			cursor: pointer;
+			box-sizing: border-box;
+		}
+        .doily-right {
+		    position: absolute;
+			right: -30px;
+			top: 20px;
+			width: 90px;
+			height: 140px;
+			border: 4px dashed rgba(255, 255, 255, 0.4);
+			border-radius: 50%;
+			background: radial-gradient(circle, transparent 60%, rgba(255,255,255,0.1) 62%);
+		}
+		.doily-left {
+		    position: absolute;
+			left: -10px;
+			bottom: -30px;
+			width: 120px;
+			height: 120px;
+			border: 4px dashed rgba(255, 255, 255, 0.4);
+			border-radius: 50%;
+		}
+		.name-label {
+		    position: absolute;
+			top: 35px;
+			left: 35px;
+			width: 130px;
+			height: 60px;
+			background: #ffffff;
+			background-image: linear-gradient(#b4d237 1px, transparent 1px);
+			background-size: 100% 12px;
+			border: 2px solid #555;
+			border-radius: 50% 50% 50% 40%;
+			box-shadow: 3px 3px 0px rgba(0,0,0,0.15);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-family: "Bad Grunge";
+			font-weight: 700;
+			font-size: 1.5rem;
+			color: #02182e;
+			letter-spacing: 4px;
+			padding-left: 5px;
+			box-sizing: border-box;
+		}
+		.name-label::after {
+		    content: '';
+			position: absolute;
+			bottom: -8px;
+			left: 40px;
+			border-width: 8px 8px 0;
+			border-style: solid;
+			border-color: #ffffff transparent;
+			display: block;
+			width: 0;
+		}
+		
+		.sticker {
+		    position: absolute;
+			font-size: 1.8rem;
+			filter: drop-shadow(2px 3px 0px rgba(0,0,0,0.15));
+			user-select: none;
+		}
+		.sticker-ladybug { top: 12px; left: 15px; font-size: 2.2rem; transform: rotate(-15deg); }
+        .sticker-strawberry { bottom: 20px; left: 15px; font-size: 2.5rem; transform: rotate(10deg); }
+        .sticker-button { top: 65px; right: 25px; font-size: 2.5rem; transform: rotate(15deg); }
+        .sticker-star { top: 15px; right: 65px; font-size: 1.3rem; color: #f4d068; }
+		
+		.letter {
+		    position: absolute;
+			width: calc(100% + 20px);
+			max-width: 340px;
+			max-height: 75vh;
+			background-color: #d7c0ae;
+			background-image: url('https://liamarsha.neocities.org/images/Crumpled%20Paper%20Background%20Aesthetic.jpeg');
+			background-size: cover;
+			border: 1px solid #bda38f;
+			border-radius: 4px;
+			padding: 35px 20px 25px 20px;
+			box-sizing: border-box;
+			box-shadow: 5px 15px 35px rgba(0,0,0,0.3), inset 0 0 20px rgba(94, 76, 61, 0.15);
+			color: #1a446c;
+			font-family: "Bad Grunge";
+			font-size: 1.45rem;
+			line-height: 1.35;
+			opacity: 0;
+			transform: translateY(50px) scale(0.6);
+			transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+			pointer-events: none;
+			overflow-y: auto;
+			left: -10px;
+			z-index: 10;
+		}
+		.letter::before {
+		    content: '';
+			position: absolute;
+			top:0; left:0; right:0; bottom:0;
+			box-shadow: inset 0 0 15px rgba(94, 76, 61, 0.2);
+			pointer-events: none;
+		}
+		.close-btn {
+		    position: absolute;
+			top: 6px;
+			right: 14px;
+			font-size: 1.8rem;
+			cursor: pointer;
+			color: #7a6555;
+			transition: color 0.2s, transform 0.2s;
+			font-weight: bold;
+			line-height: 1;
+			font-family: sans-serif;
+		}
+		
+		.card-container.open .envelope {
+		    transform: translateY(200px) rotateX(-90deg) scale(0.5);
+			opacity: 0;
+			pointer-events: none;
+		}
+		.card-container.open .letter {
+		    opacity: 1;
+			transform: translateY(-110px) scale(1);
+			pointer-events: auto;
+		}
+		
+		.date-header {
+		    display: flex;
+			justify-content: space-between;
+			margin-bottom: 5px;
+		}
+		
+		p {
+		    margin: 0 0 12px 0;
+			text-indent: 15px;
+		}
+		
+		p.no-indent {
+		    text-indent: 0;
+		}
+		
+		.signature {
+		    text-align: right;
+			margin-top: 15px;
+			padding-right: 10px;
+		}
+	</style>
+</head>
+<body>
+    <h1>HAPPY BIRTHDAY!!</h1>
+	<div class="subtitle" id="instruction">click the envelope to read the letter!!</div>
+	
+	<div class="card-container" id="card">
+	
+	    <div class="envelope" onclick="openLetter()">
+		    <div class="doily-right"></div>
+			<div class="doily-left"></div>
+			
+		    <div class="sticker sticker-ladybug">🐞</div>
+            <div class="sticker sticker-star">⭐</div>
+            <div class="sticker sticker-strawberry">🍓</div>
+            <div class="sticker sticker-button">🟢</div>
+			
+			<div class="name-label">LANA</div>
+		</div>
+		
+		<div class="letter">
+		    <span class="close-btn" onclick="closeLetter()">&times;</span>
+			
+			<div class="date-header">
+			    <span>Dear Lana</span>
+				<span style="font-size: 1.2rem; color: #416282;">3 June, 2026</span>
+			</div>
+			
+			<p class="no-indent" style="font-size: 1.6rem; font-weight: normal; margin-bottom: 10px; text-align: center;">
+			    Happy Birthday, Lana!!
+			</p>
+			
+			<p>I know we aren't that close, but I made you a website with my letter in it to show how much I appreciate you as a friend.</p>
+			<p>I hope you have an amazing day today and wish you all the best for your exams. YOU CAN DO IT!!</p>
+			<p>Remember that Aafreen and I are always here by your side no matter what. We're always one text/call away.</p>
+			<p>I lovelovelovelove you soo much and wish you the happiest birthday.</p>
+			
+			<div class="signature">- Erin 💗</div>
+		</div>
+	</div>
+	
+	<script>
+	const SECRET_PASSWORD = "mamamogreen";
+		document.body.style.display = "none";
+
+		window.addEventListener("DOMContentLoaded", () => {
+			let userGuess = '';
+			while (userGuess !== SECRET_PASSWORD) {
+				userGuess = prompt("Enter the password to see my gift!!");
+			if (userGuess === null) {
+				alert("try again!");
+				return;
+			}
+		}
+		document.body.style.display = "flex";
+		});
+	
+	    const card = document.getElementById('card');
+		const instruction = document.getElementById('instruction');
+		
+		function openLetter() {
+		    card.classList.add('open');
+			instruction.style.opacity = '0';
+		}
+		
+		function closeLetter() {
+		    card.classList.remove('open');
+			setTimeout(() => {
+			    instruction.style.opacity = '1';
+		    }, 300);
+		}
+	</script>
+	
+</body>
+</html>
